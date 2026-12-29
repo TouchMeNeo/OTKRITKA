@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#04081a">
+<meta name="color-scheme" content="dark">
+<title>С Новым годом! ✨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#f4f7ff;
+    --muted:#b6c3e2;
+    --dim:#8090b5;
+    --gold:#ffd166;
+    --gold-soft:#ffe3a1;
+    --sans:"Manrope","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+    --serif:"Playfair Display","Palatino Linotype","Book Antiqua",Georgia,"Times New Roman",serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{background:#04081a}
+  body{
+    margin:0;
+    min-height:100vh;
+    min-height:100svh;
+    font-family:var(--sans);
+    color:var(--ink);
+    background:#04081a;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  button{font:inherit}
+  ::selection{background:rgba(255,209,102,.35);color:#fff}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+  /* ============ Ночное небо ============ */
+  .scene{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    overflow:hidden;
+    pointer-events:none;
+    background:
+      radial-gradient(1100px 760px at 82% 10%, rgba(34,72,138,.55) 0%, transparent 62%),
+      radial-gradient(900px 700px at 6% 82%, rgba(25,62,116,.55) 0%, transparent 60%),
+      linear-gradient(180deg,#04081a 0%,#07112a 46%,#0a1834 100%);
+  }
+  .aurora{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(90px);
+    opacity:.55;
+    mix-blend-mode:screen;
+    will-change:transform;
+    animation:auroraMove 20s ease-in-out infinite alternate;
+  }
+  .aurora--violet{
+    width:46vw;height:46vw;min-width:360px;min-height:360px;
+    left:-14vw;top:-16vw;
+    background:radial-gradient(circle, rgba(124,72,255,.55), rgba(124,72,255,0) 65%);
+  }
+  .aurora--teal{
+    width:52vw;height:52vw;min-width:420px;min-height:420px;
+    right:-20vw;top:14vh;
+    background:radial-gradient(circle, rgba(20,150,230,.42), rgba(20,150,230,0) 65%);
+    animation-duration:26s;
+    animation-direction:alternate-reverse;
+  }
+  .stars{position:absolute;inset:0;z-index:1}
+  .star{
+    position:absolute;
+    display:block;
+    border-radius:50%;
+    background:#fff;
+    box-shadow:0 0 6px rgba(255,255,255,.85);
+    opacity:.85;
+    animation:twinkle 4s ease-in-out infinite;
+    will-change:opacity,transform;
+  }
+
+  /* ============ Гирлянда ============ */
+  .garland{
+    position:absolute;
+    top:0;left:0;
+    width:100%;
+    height:176px;
+    z-index:3;
+    display:block;
+    pointer-events:none;
+  }
+  .garland .bulb{opacity:1;animation:bulbFlicker 2.8s ease-in-out infinite}
+  .garland .bulb:nth-child(3n){animation-delay:-.9s}
+  .garland .bulb:nth-child(3n+1){animation-delay:-1.7s}
+  .garland .bulb:nth-child(4n){animation-duration:2.2s}
+  .garland .bulb:nth-child(5n){animation-delay:-.45s;animation-duration:3.4s}
+
+  /* ============ Снег, огни, виньетка ============ */
+  #snow{position:fixed;inset:0;z-index:1;display:block;pointer-events:none}
+  #fireworks{position:fixed;inset:0;z-index:4;display:block;pointer-events:none}
+  .vignette{
+    position:fixed;inset:0;z-index:2;pointer-events:none;
+    background:radial-gradient(120% 90% at 50% 45%, transparent 56%, rgba(2,5,14,.55) 100%);
+  }
+  .drifts{
+    position:absolute;left:0;right:0;bottom:0;z-index:1;
+    height:clamp(120px,24vh,230px);
+    pointer-events:none;
+  }
+  .drifts svg{display:block;width:100%;height:100%}
+
+  /* ============ Каркас страницы ============ */
+  .page{
+    position:relative;
+    z-index:3;
+    min-height:100vh;
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    max-width:1320px;
+    margin:0 auto;
+    padding:clamp(118px,16vh,156px) clamp(20px,5vw,72px) clamp(64px,9vh,104px);
+  }
+  .hero{
+    display:grid;
+    grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+    align-items:center;
+    gap:clamp(20px,4vw,64px);
+    width:100%;
+  }
+  .hero__text{min-width:0}
+
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    margin:0 0 20px;
+    padding:8px 18px;
+    border-radius:999px;
+    border:1px solid rgba(255,209,102,.28);
+    background:rgba(255,209,102,.07);
+    color:var(--gold-soft);
+    font-size:.72rem;
+    font-weight:700;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    line-height:1;
+    -webkit-backdrop-filter:blur(8px);
+    backdrop-filter:blur(8px);
+    white-space:nowrap;
+  }
+  .eyebrow__dot{
+    width:6px;height:6px;border-radius:50%;
+    background:var(--gold);
+    box-shadow:0 0 10px var(--gold);
+    animation:dotPulse 2.4s ease-in-out infinite;
+    flex:none;
+  }
+  .eyebrow__sep{opacity:.45;letter-spacing:0}
+  .eyebrow__year{color:#fff;letter-spacing:.16em}
+
+  .title{
+    margin:0 0 22px;
+    font-family:var(--serif);
+    font-weight:800;
+    font-size:clamp(3rem,6.6vw,6.1rem);
+    line-height:.95;
+    letter-spacing:-.025em;
+    color:#f8faff;
+    text-shadow:0 0 46px rgba(140,180,255,.28);
+  }
+  .title em{
+    display:inline-block;
+    font-style:italic;
+    padding-right:.07em;
+    margin-right:-.05em;
+    background:linear-gradient(100deg,#ffe9b8 0%,#ffd166 26%,#fff7e2 50%,#f2a93b 74%,#ffe9b8 100%);
+    background-size:220% 100%;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    -webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 8px 30px rgba(255,190,80,.35));
+    animation:shimmer 7s linear infinite;
+  }
+  .lead{
+    margin:0 0 28px;
+    max-width:34em;
+    font-size:clamp(.98rem,1.15vw,1.07rem);
+    line-height:1.65;
+    color:var(--muted);
+    font-weight:500;
+  }
+
+  /* ============ Обратный отсчёт ============ */
+  .countdown{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:clamp(8px,1vw,12px);
+    width:min(100%,446px);
+    margin:0 0 12px;
+  }
+  .time{
+    position:relative;
+    padding:16px 6px 13px;
+    border-radius:20px;
+    text-align:center;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,.13);
+    background:linear-gradient(180deg, rgba(255,255,255,.085), rgba(255,255,255,.028));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 20px 44px -22px rgba(0,0,0,.85);
+    -webkit-backdrop-filter:blur(12px);
+    backdrop-filter:blur(12px);
+  }
+  .time::before{
+    content:"";
+    position:absolute;inset:0;
+    background:radial-gradient(80% 60% at 50% 0%, rgba(255,209,102,.16), transparent 70%);
+    pointer-events:none;
+  }
+  .time__num{
+    position:relative;
+    display:block;
+    font-family:var(--serif);
+    font-weight:700;
+    font-size:clamp(1.9rem,3.1vw,2.7rem);
+    line-height:1;
+    letter-spacing:.01em;
+    font-variant-numeric:tabular-nums;
+    background:linear-gradient(180deg,#ffffff 8%,#ffe2a0 92%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    -webkit-text-fill-color:transparent;
+    transform-origin:50% 60%;
+  }
+  .time__label{
+    position:relative;
+    display:block;
+    margin-top:8px;
+    font-size:.66rem;
+    font-weight:700;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:#9fb0d3;
+  }
+  .time--pop .time__num{animation:pop .5s cubic-bezier(.2,.9,.3,1.3)}
+  .countdown__note{
+    margin:0 0 28px;
+    font-size:.88rem;
+    letter-spacing:.02em;
+    color:var(--dim);
+  }
+
+  /* ============ Кнопки ============ */
+  .actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+  .btn{
+    appearance:none;
+    -webkit-appearance:none;
+    border:0;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:16px 26px;
+    border-radius:999px;
+    font-family:var(--sans);
+    font-weight:700;
+    font-size:.96rem;
+    letter-spacing:.01em;
+    line-height:1.1;
+    white-space:nowrap;
+    transition:transform .25s ease, box-shadow .25s ease, background-color .25s ease, border-color .25s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn svg{width:18px;height:18px;flex:none}
+  .btn--primary{
+    color:#2a1a05;
+    background:linear-gradient(135deg,#fff0c9 0%,#ffd166 38%,#f2a93b 100%);
+    box-shadow:0 12px 32px -10px rgba(255,183,70,.7), inset 0 1px 0 rgba(255,255,255,.75);
+  }
+  .btn--primary:hover{transform:translateY(-2px);box-shadow:0 18px 40px -10px rgba(255,183,70,.85), inset 0 1px 0 rgba(255,255,255,.75)}
+  .btn--primary:active{transform:translateY(0) scale(.98)}
+  .btn--ghost{
+    color:#eef3ff;
+    background:rgba(255,255,255,.055);
+    border:1px solid rgba(255,255,255,.2);
+    -webkit-backdrop-filter:blur(8px);
+    backdrop-filter:blur(8px);
+  }
+  .btn--ghost:hover{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.36);transform:translateY(-2px)}
+  .btn--ghost:active{transform:translateY(0) scale(.98)}
+  .btn:focus-visible{outline:2px solid #ffe1a1;outline-offset:3px}
+  .btn--block{width:100%}
+  .hint{
+    margin:20px 0 0;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:.82rem;
+    line-height:1.45;
+    color:#7e8fb4;
+  }
+  .hint__spark{color:var(--gold);font-size:.8rem;flex:none;animation:dotPulse 2.6s ease-in-out infinite}
+
+  /* ============ Снежный шар с ёлкой ============ */
+  .hero__art{display:flex;align-items:center;justify-content:center;min-width:0}
+  .globe-wrap{
+    position:relative;
+    width:clamp(270px,33vw,430px);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    animation:floaty 8s ease-in-out infinite;
+    will-change:transform;
+  }
+  .globe{
+    position:relative;
+    width:100%;
+    aspect-ratio:1/1;
+    border-radius:50%;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,.28);
+    background:
+      radial-gradient(circle at 32% 24%, rgba(255,255,255,.26), rgba(255,255,255,0) 32%),
+      radial-gradient(1.6px 1.6px at 22% 34%, rgba(255,255,255,.95), transparent 100%),
+      radial-gradient(1.4px 1.4px at 72% 19%, rgba(255,255,255,.85), transparent 100%),
+      radial-gradient(2px 2px at 81% 44%, rgba(255,255,255,.7), transparent 100%),
+      radial-gradient(1.4px 1.4px at 15% 57%, rgba(255,255,255,.75), transparent 100%),
+      radial-gradient(1.8px 1.8px at 61% 11%, rgba(255,255,255,.8), transparent 100%),
+      radial-gradient(1.2px 1.2px at 38% 15%, rgba(255,255,255,.7), transparent 100%),
+      radial-gradient(circle at 50% 78%, #2b5c9e 0%, #14335f 42%, #081a36 78%);
+    box-shadow:
+      inset 0 0 50px rgba(120,180,255,.35),
+      inset -24px -34px 70px rgba(0,0,0,.6),
+      inset 18px 20px 50px rgba(160,210,255,.18),
+      0 40px 90px -20px rgba(0,0,0,.78),
+      0 0 120px rgba(90,150,255,.22);
+  }
+  .globe__shine{
+    position:absolute;
+    left:9%;top:6%;
+    width:42%;height:26%;
+    border-radius:50%;
+    background:linear-gradient(160deg, rgba(255,255,255,.45), rgba(255,255,255,0) 70%);
+    filter:blur(4px);
+    transform:rotate(-24deg);
+    z-index:5;
+    pointer-events:none;
+  }
+  .globe__ground{
+    position:absolute;
+    left:-14%;right:-14%;bottom:-22%;
+    height:46%;
+    border-radius:50% 50% 0 0 / 100% 100% 0 0;
+    background:radial-gradient(ellipse at 50% 8%, #ffffff 0%, #e8f3ff 22%, #b7d5f7 52%, #6f9bd6 82%, #4672ae 100%);
+    box-shadow:0 -14px 36px rgba(170,205,255,.4);
+    z-index:2;
+  }
+  .tree{
+    position:absolute;
+    left:50%;bottom:15%;
+    width:62%;
+    transform:translateX(-50%);
+    z-index:3;
+    filter:drop-shadow(0 10px 16px rgba(0,0,0,.45));
+  }
+  .tree__star{transform-box:fill-box;transform-origin:center;animation:starPulse 3s ease-in-out infinite}
+  .orn{opacity:1;transform-box:fill-box;transform-origin:center;animation:ornTwinkle 2.6s ease-in-out infinite}
+  .orn:nth-child(2n){animation-delay:-1.1s}
+  .orn:nth-child(3n){animation-delay:-1.9s;animation-duration:3.2s}
+  .orn:nth-child(5n){animation-delay:-.55s}
+  .globe__snow{position:absolute;inset:0;z-index:4;pointer-events:none}
+  .globe-flake{
+    position:absolute;
+    top:-8%;
+    display:block;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #ffffff 0%, #e0f0ff 55%, rgba(255,255,255,.55) 100%);
+    box-shadow:0 0 6px rgba(200,230,255,.55);
+    animation:globeFall var(--dur,7s) linear var(--delay,0s) infinite;
+    will-change:top,transform;
+  }
+  .globe__base{
+    position:relative;
+    z-index:6;
+    width:66%;
+    margin-top:-10.5%;
+    height:clamp(42px,11.5vw,54px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:10px 10px 28px 28px / 10px 10px 20px 20px;
+    background:linear-gradient(180deg,#fff0c0 0%,#f5c56b 28%,#cf9136 62%,#8b5a1f 100%);
+    box-shadow:0 26px 48px -12px rgba(0,0,0,.8), inset 0 2px 0 rgba(255,255,255,.75), inset 0 -6px 10px rgba(96,54,12,.45);
+    color:#5b360c;
+    font-family:var(--serif);
+    font-weight:800;
+    font-size:clamp(1rem,2.4vw,1.3rem);
+    letter-spacing:.32em;
+    text-indent:.32em;
+    line-height:1;
+    text-shadow:0 1px 0 rgba(255,255,255,.55);
+  }
+
+  /* ============ Окно желания ============ */
+  dialog.wish{
+    position:fixed;
+    inset:0;
+    margin:auto;
+    width:min(480px, calc(100vw - 32px));
+    max-height:calc(100vh - 32px);
+    max-height:calc(100dvh - 32px);
+    padding:38px 34px 32px;
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:28px;
+    background:
+      radial-gradient(120% 90% at 50% 0%, rgba(255,209,102,.16) 0%, transparent 55%),
+      linear-gradient(160deg,#121f42 0%,#0a1431 58%,#0c1838 100%);
+    color:var(--ink);
+    box-shadow:0 50px 120px -24px rgba(0,0,0,.9), 0 0 100px -30px rgba(255,190,90,.45);
+    overflow:auto;
+    overscroll-behavior:contain;
+    text-align:center;
+  }
+  dialog.wish::before{
+    content:"";
+    position:absolute;
+    top:0;left:14%;right:14%;
+    height:2px;
+    background:linear-gradient(90deg, transparent, #ffd166, #fff4cf, #ffd166, transparent);
+    pointer-events:none;
+  }
+  dialog.wish::backdrop{
+    background:rgba(3,7,20,.6);
+    -webkit-backdrop-filter:blur(6px);
+    backdrop-filter:blur(6px);
+  }
+  dialog.wish[open]{animation:wishIn .38s cubic-bezier(.2,.9,.3,1.15)}
+  dialog.wish::-webkit-scrollbar{width:8px}
+  dialog.wish::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:8px}
+  .wish__close{
+    position:absolute;
+    top:14px;right:14px;
+    width:36px;height:36px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.14);
+    background:rgba(255,255,255,.05);
+    color:#cfd9f2;
+    display:grid;
+    place-items:center;
+    cursor:pointer;
+    transition:background-color .2s ease, color .2s ease, transform .25s ease;
+  }
+  .wish__close:hover{background:rgba(255,255,255,.12);color:#fff;transform:rotate(90deg)}
+  .wish__close:focus-visible{outline:2px solid #ffe1a1;outline-offset:2px}
+  .wish__view[hidden]{display:none}
+  .wish__badge{
+    width:64px;height:64px;
+    margin:4px auto 18px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    color:#3a2407;
+    background:radial-gradient(circle at 35% 30%, #fff7d6, #ffd166 55%, #eea63a 100%);
+    box-shadow:0 0 40px rgba(255,200,100,.55), inset 0 2px 0 rgba(255,255,255,.7);
+    animation:badgeFloat 3.2s ease-in-out infinite;
+  }
+  .wish__badge svg{width:30px;height:30px;display:block}
+  .wish__badge--big{font-size:2rem;line-height:1}
+  .wish__title{
+    margin:0 0 10px;
+    font-family:var(--serif);
+    font-weight:700;
+    font-size:clamp(1.6rem,4vw,2rem);
+    line-height:1.15;
+    color:#fff6df;
+  }
+  .wish__text{
+    margin:0 auto 22px;
+    max-width:34ch;
+    font-size:.94rem;
+    line-height:1.6;
+    color:#b7c4e2;
+  }
+  .wish textarea{
+    display:block;
+    width:100%;
+    min-height:108px;
+    margin:0 0 16px;
+    padding:14px 16px;
+    border-radius:16px;
+    border:1px solid rgba(255,255,255,.16);
+    background:rgba(4,10,26,.55);
+    color:#f2f6ff;
+    font:500 .98rem/1.55 var(--sans);
+    resize:vertical;
+    outline:none;
+    transition:border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+  }
+  .wish textarea::placeholder{color:#7283a8}
+  .wish textarea:focus{
+    border-color:rgba(255,209,102,.65);
+    background:rgba(4,10,26,.75);
+    box-shadow:0 0 0 4px rgba(255,209,102,.12);
+  }
+  .wish__echo{
+    margin:0 0 22px;
+    padding:14px 18px;
+    border-radius:16px;
+    border:1px solid rgba(255,255,255,.1);
+    background:rgba(255,255,255,.05);
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:1.05rem;
+    line-height:1.5;
+    color:#ffe3ad;
+    word-break:break-word;
+    overflow-wrap:anywhere;
+  }
+
+  /* ============ Анимации ============ */
+  @keyframes twinkle{
+    0%,100%{opacity:.2;transform:scale(.8)}
+    50%{opacity:1;transform:scale(1.15)}
+  }
+  @keyframes auroraMove{
+    from{transform:translate3d(0,0,0) scale(1)}
+    to{transform:translate3d(4vw,5vh,0) scale(1.12)}
+  }
+  @keyframes bulbFlicker{
+    0%,100%{opacity:.5}
+    50%{opacity:1}
+  }
+  @keyframes dotPulse{
+    0%,100%{opacity:.55;transform:scale(.9)}
+    50%{opacity:1;transform:scale(1.1)}
+  }
+  @keyframes shimmer{
+    to{background-position:220% 0}
+  }
+  @keyframes pop{
+    0%{transform:scale(1)}
+    32%{transform:scale(1.1);filter:brightness(1.25)}
+    100%{transform:scale(1)}
+  }
+  @keyframes floaty{
+    0%,100%{transform:translateY(0) rotate(-.4deg)}
+    50%{transform:translateY(-12px) rotate(.4deg)}
+  }
+  @keyframes starPulse{
+    0%,100%{transform:scale(1) rotate(0deg)}
+    50%{transform:scale(1.12) rotate(4deg)}
+  }
+  @keyframes ornTwinkle{
+    0%,100%{opacity:.75;transform:scale(.93)}
+    50%{opacity:1;transform:scale(1.07)}
+  }
+  @keyframes globeFall{
+    0%{top:-8%;transform:translateX(0);opacity:0}
+    9%{opacity:var(--a,.9)}
+    50%{transform:translateX(var(--drift,16px))}
+    86%{opacity:var(--a,.9)}
+    100%{top:101%;transform:translateX(0);opacity:0}
+  }
+  @keyframes badgeFloat{
+    0%,100%{transform:translateY(0) rotate(-4deg)}
+    50%{transform:translateY(-6px) rotate(4deg)}
+  }
+  @keyframes wishIn{
+    from{opacity:0;transform:translateY(18px) scale(.96)}
+    to{opacity:1;transform:translateY(0) scale(1)}
+  }
+
+  /* ============ Адаптивность ============ */
+  @media (max-width:960px){
+    .page{justify-content:flex-start;padding-top:clamp(128px,18vh,160px);padding-bottom:72px}
+    .hero{grid-template-columns:1fr;gap:44px;text-align:center}
+    .hero__text{display:flex;flex-direction:column;align-items:center}
+    .lead{margin-left:auto;margin-right:auto}
+    .countdown{margin-left:auto;margin-right:auto}
+    .actions{justify-content:center}
+    .hint{justify-content:center;text-align:center}
+    .globe-wrap{width:min(74vw,340px)}
+  }
+  @media (max-width:560px){
+    .page{padding-left:18px;padding-right:18px;padding-top:132px}
+    .eyebrow{font-size:.64rem;letter-spacing:.16em;padding:7px 14px;gap:8px;margin-bottom:16px}
+    .title{margin-bottom:16px}
+    .lead{font-size:.96rem;line-height:1.6;margin-bottom:24px}
+    .countdown{gap:8px}
+    .time{padding:13px 4px 11px;border-radius:16px}
+    .time__label{font-size:.56rem;letter-spacing:.1em;margin-top:6px}
+    .countdown__note{font-size:.82rem;margin-bottom:24px}
+    .actions{flex-direction:column;align-items:stretch;width:100%;max-width:320px;gap:10px}
+    .btn{padding:15px 22px;font-size:.95rem}
+    .hint{font-size:.76rem;margin-top:16px}
+    .garland{height:150px}
+    dialog.wish{padding:34px 22px 26px;border-radius:24px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+    .globe__snow{display:none}
+    .aurora{opacity:.35}
+  }
+</style>
+</head>
+<body>
+
+<!-- Фоновые слои -->
+<div class="scene" aria-hidden="true">
+  <div class="aurora aurora--violet"></div>
+  <div class="aurora aurora--teal"></div>
+  <div class="stars" id="stars"></div>
+
+  <svg class="garland" viewBox="0 0 1440 190" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="garlandWire" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#3a4666"/>
+        <stop offset=".5" stop-color="#d2ad5c"/>
+        <stop offset="1" stop-color="#3a4666"/>
+      </linearGradient>
+      <filter id="garlandGlow" x="-5%" y="-150%" width="110%" height="400%">
+        <feGaussianBlur stdDeviation="4.5" result="blur"/>
+        <feMerge>
+          <feMergeNode in="blur"/>
+          <feMergeNode in="blur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>
+    <path d="M -40 18 Q 720 212 1480 18" fill="none" stroke="url(#garlandWire)" stroke-width="3" stroke-linecap="round"/>
+    <g filter="url(#garlandGlow)">
+      <circle class="bulb" cx="40"   cy="37.4"  r="7" fill="#ffd166"/>
+      <circle class="bulb" cx="130"  cy="56.5"  r="7" fill="#ff6b81"/>
+      <circle class="bulb" cx="220"  cy="73.0"  r="7" fill="#6fe3ff"/>
+      <circle class="bulb" cx="310"  cy="86.8"  r="7" fill="#86efac"/>
+      <circle class="bulb" cx="400"  cy="97.8"  r="7" fill="#f5a3ff"/>
+      <circle class="bulb" cx="490"  cy="106.1" r="7" fill="#ffd166"/>
+      <circle class="bulb" cx="580"  cy="111.7" r="7" fill="#ff6b81"/>
+      <circle class="bulb" cx="670"  cy="114.6" r="7" fill="#6fe3ff"/>
+      <circle class="bulb" cx="760"  cy="114.7" r="7" fill="#86efac"/>
+      <circle class="bulb" cx="850"  cy="112.2" r="7" fill="#f5a3ff"/>
+      <circle class="bulb" cx="940"  cy="106.9" r="7" fill="#ffd166"/>
+      <circle class="bulb" cx="1030" cy="98.0"  r="7" fill="#ff6b81"/>
+      <circle class="bulb" cx="1120" cy="88.4"  r="7" fill="#6fe3ff"/>
+      <circle class="bulb" cx="1210" cy="75.1"  r="7" fill="#86efac"/>
+      <circle class="bulb" cx="1300" cy="59.2"  r="7" fill="#f5a3ff"/>
+      <circle class="bulb" cx="1390" cy="40.6"  r="7" fill="#ffd166"/>
+    </g>
+  </svg>
+
+  <div class="drifts">
+    <svg viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0 120 Q 180 60 380 110 T 760 96 T 1140 118 T 1440 84 L1440 220 L0 220 Z" fill="rgba(125,170,230,.14)"/>
+      <path d="M0 160 Q 220 110 460 152 T 900 146 T 1440 130 L1440 220 L0 220 Z" fill="rgba(190,220,255,.16)"/>
+      <path d="M0 160 Q 220 110 460 152 T 900 146 T 1440 130" fill="none" stroke="rgba(220,238,255,.35)" stroke-width="2"/>
+    </svg>
+  </div>
+</div>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<canvas id="fireworks" aria-hidden="true"></canvas>
+
+<!-- Основное содержимое -->
+<main class="page">
+  <section class="hero">
+    <div class="hero__text">
+      <p class="eyebrow">
+        <span class="eyebrow__dot" aria-hidden="true"></span>
+        <span>Новый год</span>
+        <span class="eyebrow__sep" aria-hidden="true">·</span>
+        <span class="eyebrow__year" data-year>2027</span>
+      </p>
+
+      <h1 class="title">С Новым<br><em>годом!</em></h1>
+
+      <p class="lead">
+        Пусть новый год принесёт в ваш дом тепло и уют, здоровье и удачу,
+        а каждый день будет поводом для радости. Пусть самые заветные
+        желания обязательно исполнятся!
+      </p>
+
+      <div class="countdown" id="countdown" role="timer" aria-label="Обратный отсчёт до Нового года">
+        <div class="time">
+          <span class="time__num" id="days">00</span>
+          <span class="time__label" id="daysLabel">дней</span>
+        </div>
+        <div class="time">
+          <span class="time__num" id="hours">00</span>
+          <span class="time__label" id="hoursLabel">часов</span>
+        </div>
+        <div class="time">
+          <span class="time__num" id="minutes">00</span>
+          <span class="time__label" id="minutesLabel">минут</span>
+        </div>
+        <div class="time">
+          <span class="time__num" id="seconds">00</span>
+          <span class="time__label" id="secondsLabel">секунд</span>
+        </div>
+      </div>
+      <p class="countdown__note" id="countdownNote">до встречи с <span data-year>2027</span> годом</p>
+
+      <div class="actions">
+        <button class="btn btn--primary" id="wishBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <span>Загадать желание</span>
+        </button>
+        <button class="btn btn--ghost" id="saluteBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M19.1 4.9l-2.8 2.8M7.7 16.3l-2.8 2.8"/>
+          </svg>
+          <span>Фейерверк</span>
+        </button>
+      </div>
+
+      <p class="hint"><span class="hint__spark" aria-hidden="true">✦</span> Нажмите в любом месте — и в небе зажгутся огни</p>
+    </div>
+
+    <div class="hero__art" aria-hidden="true">
+      <div class="globe-wrap">
+        <div class="globe">
+          <div class="globe__shine"></div>
+          <div class="globe__ground"></div>
+
+          <svg class="tree" viewBox="0 0 200 250" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="tierBottom" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#2a9e68"/>
+                <stop offset=".5" stop-color="#178a58"/>
+                <stop offset="1" stop-color="#0a5439"/>
+              </linearGradient>
+              <linearGradient id="tierMid" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#30ac71"/>
+                <stop offset=".5" stop-color="#1b9160"/>
+                <stop offset="1" stop-color="#0d5e40"/>
+              </linearGradient>
+              <linearGradient id="tierTop" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#3abb7f"/>
+                <stop offset=".5" stop-color="#219b67"/>
+                <stop offset="1" stop-color="#0f6a49"/>
+              </linearGradient>
+              <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#8a5a2e"/>
+                <stop offset=".55" stop-color="#643d1d"/>
+                <stop offset="1" stop-color="#3f250f"/>
+              </linearGradient>
+              <linearGradient id="starGold" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff7d1"/>
+                <stop offset=".55" stop-color="#ffd166"/>
+                <stop offset="1" stop-color="#e8992a"/>
+              </linearGradient>
+              <filter id="starGlow" x="-120%" y="-120%" width="340%" height="340%">
+                <feGaussianBlur stdDeviation="3.4" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+              <filter id="ornGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="2.2" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- ствол -->
+            <rect x="88" y="206" width="24" height="42" rx="6" fill="url(#trunkGrad)"/>
+
+            <!-- нижний ярус -->
+            <polygon points="100,128 192,238 8,238" fill="url(#tierBottom)"/>
+            <path d="M15 233 L185 233" stroke="#e9f4ff" stroke-width="4.5" stroke-linecap="round" opacity=".9"/>
+            <path d="M32 216 Q 100 196 168 216" fill="none" stroke="#ffe2a0" stroke-width="1.4" stroke-dasharray="1.5 6" stroke-linecap="round" opacity=".5"/>
+
+            <!-- средний ярус -->
+            <polygon points="100,82 172,184 28,184" fill="url(#tierMid)"/>
+            <path d="M35 179 L165 179" stroke="#e9f4ff" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+            <path d="M54 158 Q 100 140 146 158" fill="none" stroke="#ffe2a0" stroke-width="1.3" stroke-dasharray="1.5 6" stroke-linecap="round" opacity=".45"/>
+
+            <!-- верхний ярус -->
+            <polygon points="100,34 148,126 52,126" fill="url(#tierTop)"/>
+            <path d="M58 121 L142 121" stroke="#eef7ff" stroke-width="3.5" stroke-linecap="round" opacity=".9"/>
+            <path d="M70 110 Q 100 98 130 110" fill="none" stroke="#ffe2a0" stroke-width="1.2" stroke-dasharray="1.5 6" stroke-linecap="round" opacity=".45"/>
+
+            <!-- игрушки -->
+            <g filter="url(#ornGlow)">
+              <circle class="orn" cx="78"  cy="186" r="6.5" fill="#ff5d73"/>
+              <circle class="orn" cx="122" cy="197" r="6.5" fill="#ffd166"/>
+              <circle class="orn" cx="96"  cy="214" r="6"   fill="#7dd3fc"/>
+              <circle class="orn" cx="148" cy="216" r="5"   fill="#f5a3ff"/>
+              <circle class="orn" cx="52"  cy="218" r="5"   fill="#ffd166"/>
+              <circle class="orn" cx="114" cy="180" r="4.5" fill="#f5a3ff"/>
+              <circle class="orn" cx="166" cy="230" r="4"   fill="#ff5d73"/>
+              <circle class="orn" cx="82"  cy="142" r="6"   fill="#ffd166"/>
+              <circle class="orn" cx="120" cy="133" r="5.5" fill="#ff5d73"/>
+              <circle class="orn" cx="104" cy="164" r="5"   fill="#7dd3fc"/>
+              <circle class="orn" cx="142" cy="171" r="4.5" fill="#ffd166"/>
+              <circle class="orn" cx="64"  cy="168" r="4.5" fill="#f5a3ff"/>
+              <circle class="orn" cx="86"  cy="96"  r="5"   fill="#7dd3fc"/>
+              <circle class="orn" cx="112" cy="104" r="5.5" fill="#ffd166"/>
+              <circle class="orn" cx="100" cy="73"  r="4.5" fill="#ff5d73"/>
+              <circle class="orn" cx="124" cy="117" r="4"   fill="#f5a3ff"/>
+              <circle class="orn" cx="76"  cy="118" r="4"   fill="#ffd166"/>
+            </g>
+
+            <!-- звезда -->
+            <polygon class="tree__star" points="100,4 104,14.5 115.2,15.1 106.5,22.1 109.4,32.9 100,26.8 90.6,32.9 93.5,22.1 84.8,15.1 96,14.5" fill="url(#starGold)" filter="url(#starGlow)"/>
+
+            <!-- снежинки на ветвях -->
+            <g fill="#ffffff" opacity=".85">
+              <circle cx="62" cy="228" r="1.4"/>
+              <circle cx="134" cy="232" r="1.6"/>
+              <circle cx="88" cy="206" r="1.3"/>
+              <circle cx="46" cy="176" r="1.3"/>
+              <circle cx="152" cy="166" r="1.4"/>
+              <circle cx="112" cy="118" r="1.2"/>
+            </g>
+          </svg>
+
+          <div class="globe__snow" id="globeSnow"></div>
+        </div>
+        <div class="globe__base"><span data-year>2027</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Окно желания -->
+<dialog class="wish" id="wishDialog" aria-label="Загадайте желание">
+  <button class="wish__close" id="wishClose" type="button" aria-label="Закрыть окно">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+
+  <div class="wish__view" id="wishFormView">
+    <div class="wish__badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    </div>
+    <h2 class="wish__title" id="wishTitle">Загадайте желание</h2>
+    <p class="wish__text">Опишите, что хотите, чтобы случилось в новом году, — и отпустите его в звёздное небо.</p>
+    <form id="wishForm">
+      <label class="sr-only" for="wishInput">Ваше желание</label>
+      <textarea id="wishInput" name="wish" rows="3" maxlength="240" placeholder="Например: научиться играть на гитаре…" required autofocus></textarea>
+      <button class="btn btn--primary btn--block" type="submit">
+        <span>Отправить желание</span>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </button>
+    </form>
+  </div>
+
+  <div class="wish__view wish__view--done" id="wishDoneView" hidden>
+    <div class="wish__badge wish__badge--big" aria-hidden="true">✦</div>
+    <h2 class="wish__title">Желание в небе!</h2>
+    <p class="wish__text">Мы передали его звёздам. Пусть оно обязательно исполнится в новом году.</p>
+    <p class="wish__echo" id="wishEcho"></p>
+    <button class="btn btn--ghost btn--block" id="wishDoneClose" type="button">Спасибо!</button>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  'use strict';
+
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (id) => document.getElementById(id);
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const pick = (arr) => arr[(Math.random() * arr.length) | 0];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const pad = (n) => String(n).padStart(2, '0');
+
+  /* ============ Год и обратный отсчёт ============ */
+  const now0 = new Date();
+  const thisYear = now0.getFullYear();
+  // В первые сутки января поздравляем с наступившим годом, в остальное время считаем до следующего
+  const targetYear = now0 < new Date(thisYear, 0, 2, 0, 0, 0) ? thisYear : thisYear + 1;
+  const targetDate = new Date(targetYear, 0, 1, 0, 0, 0);
+  document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = String(targetYear); });
+
+  const daysEl = $('days');
+  const hoursEl = $('hours');
+  const minutesEl = $('minutes');
+  const secondsEl = $('seconds');
+  const daysLabel = $('daysLabel');
+  const hoursLabel = $('hoursLabel');
+  const minutesLabel = $('minutesLabel');
+  const secondsLabel = $('secondsLabel');
+  const secondsCard = secondsEl.closest('.time');
+  const noteEl = $('countdownNote');
+
+  function plural(n, forms) {
+    const n10 = n % 10;
+    const n100 = n % 100;
+    if (n10 === 1 && n100 !== 11) return forms[0];
+    if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return forms[1];
+    return forms[2];
+  }
+
+  let prevSec = null;
+  let reached = false;
+
+  function updateCountdown() {
+    const diffMs = targetDate.getTime() - Date.now();
+    const total = Math.max(0, Math.floor(diffMs / 1000));
+    const d = Math.floor(total / 86400);
+    const h = Math.floor((total % 86400) / 3600);
+    const m = Math.floor((total % 3600) / 60);
+    const s = total % 60;
+
+    daysEl.textContent = pad(d);
+    hoursEl.textContent = pad(h);
+    minutesEl.textContent = pad(m);
+    daysLabel.textContent = plural(d, ['день', 'дня', 'дней']);
+    hoursLabel.textContent = plural(h, ['час', 'часа', 'часов']);
+    minutesLabel.textContent = plural(m, ['минута', 'минуты', 'минут']);
+    secondsLabel.textContent = plural(s, ['секунда', 'секунды', 'секунд']);
+
+    if (s !== prevSec) {
+      secondsEl.textContent = pad(s);
+      if (prevSec !== null && total > 0 && !reduceMotion) {
+        secondsCard.classList.remove('time--pop');
+        void secondsCard.offsetWidth;
+        secondsCard.classList.add('time--pop');
+      }
+      prevSec = s;
+    }
+
+    if (diffMs <= 0 && !reached) {
+      reached = true;
+      daysEl.textContent = '00';
+      hoursEl.textContent = '00';
+      minutesEl.textContent = '00';
+      secondsEl.textContent = '00';
+      daysLabel.textContent = 'дней';
+      hoursLabel.textContent = 'часов';
+      minutesLabel.textContent = 'минут';
+      secondsLabel.textContent = 'секунд';
+      noteEl.textContent = 'Новый год уже наступил — с праздником! ✨';
+      if (!reduceMotion) setTimeout(() => launchVolley(6), 800);
+    }
+  }
+
+  /* ============ Звёзды ============ */
+  const starLayer = $('stars');
+  (function buildStars() {
+    const count = clamp(Math.round(window.innerWidth / 14), 36, 90);
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < count; i++) {
+      const star = document.createElement('span');
+      star.className = 'star';
+      const size = rand(1.0, 2.6);
+      star.style.left = rand(0, 100).toFixed(2) + '%';
+      star.style.top = rand(0, 74).toFixed(2) + '%';
+      star.style.width = size.toFixed(2) + 'px';
+      star.style.height = size.toFixed(2) + 'px';
+      star.style.animationDuration = rand(2.4, 6.5).toFixed(2) + 's';
+      star.style.animationDelay = (-rand(0, 7)).toFixed(2) + 's';
+      if (Math.random() < 0.18) star.style.background = '#ffe6ad';
+      frag.appendChild(star);
+    }
+    starLayer.appendChild(frag);
+  })();
+
+  /* ============ Снег внутри шара ============ */
+  const globeSnow = $('globeSnow');
+  (function buildGlobeSnow() {
+    if (!globeSnow || reduceMotion) return;
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 30; i++) {
+      const flake = document.createElement('i');
+      flake.className = 'globe-flake';
+      const size = rand(2, 6);
+      flake.style.left = rand(4, 96).toFixed(1) + '%';
+      flake.style.width = size.toFixed(1) + 'px';
+      flake.style.height = size.toFixed(1) + 'px';
+      flake.style.setProperty('--dur', rand(5.5, 11).toFixed(2) + 's');
+      flake.style.setProperty('--delay', (-rand(0, 11)).toFixed(2) + 's');
+      flake.style.setProperty('--drift', rand(-22, 22).toFixed(0) + 'px');
+      flake.style.setProperty('--a', rand(0.45, 0.95).toFixed(2));
+      frag.appendChild(flake);
+    }
+    globeSnow.appendChild(frag);
+  })();
+
+  /* ============ Холсты ============ */
+  const snowCanvas = $('snow');
+  const fwCanvas = $('fireworks');
+  const sctx = snowCanvas.getContext('2d');
+  const fctx = fwCanvas.getContext('2d');
+  let W = window.innerWidth;
+  let H = window.innerHeight;
+  let DPR = 1;
+  let flakes = [];
+  let fwDirty = false;
+
+  function makeFlakes() {
+    const count = reduceMotion ? 46 : clamp(Math.round(W / 8.5), 70, 190);
+    flakes = new Array(count).fill(0).map(() => ({
+      x: rand(0, W),
+      y: rand(0, H),
+      r: rand(0.7, 2.9),
+      vy: rand(16, 58),
+      vx: rand(-10, 10),
+      sway: rand(0.35, 1.15),
+      phase: rand(0, Math.PI * 2),
+      amp: rand(7, 26),
+      alpha: rand(0.32, 0.88),
+      twinkle: rand(0, Math.PI * 2),
+      halo: Math.random() < 0.22
+    }));
+  }
+
+  function resize() {
+    W = window.innerWidth;
+    H = window.innerHeight;
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    for (const c of [snowCanvas, fwCanvas]) {
+      c.width = Math.round(W * DPR);
+      c.height = Math.round(H * DPR);
+      c.style.width = W + 'px';
+      c.style.height = H + 'px';
+    }
+    sctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    fctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    makeFlakes();
+    fctx.clearRect(0, 0, W, H);
+    fwDirty = false;
+  }
+
+  function drawSnow(dt, t) {
+    sctx.clearRect(0, 0, W, H);
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      if (!reduceMotion) {
+        f.y += f.vy * dt;
+        f.x += (f.vx + Math.sin(t * f.sway + f.phase) * f.amp) * dt;
+        if (f.y > H + 8) { f.y = -8; f.x = rand(0, W); }
+        if (f.x < -12) f.x = W + 12;
+        else if (f.x > W + 12) f.x = -12;
+      }
+      const a = f.alpha * (reduceMotion ? 1 : 0.78 + 0.22 * Math.sin(t * 1.3 + f.twinkle));
+      sctx.beginPath();
+      sctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      sctx.fillStyle = 'rgba(235,244,255,' + a.toFixed(3) + ')';
+      sctx.fill();
+      if (f.halo || f.r > 2.45) {
+        sctx.beginPath();
+        sctx.arc(f.x, f.y, f.r * 2.6, 0, Math.PI * 2);
+        sctx.fillStyle = 'rgba(200,225,255,' + (a * 0.12).toFixed(3) + ')';
+        sctx.fill();
+      }
+    }
+  }
+
+  /* ============ Фейерверки ============ */
+  const rockets = [];
+  const sparks = [];
+  const palettes = [
+    ['#ffd166', '#ffb703', '#fff3c9'],
+    ['#ff6b8b', '#ffb3c7', '#ffe6ee'],
+    ['#63e6ff', '#8fb5ff', '#e8f9ff'],
+    ['#8ef0b0', '#ffe98a', '#ffffff'],
+    ['#f3a6ff', '#b28dff', '#fff0ff']
+  ];
+  const white = '#fff7e2';
+
+  function explode(x, y, palette) {
+    const colors = palette || pick(palettes);
+    const count = Math.round(rand(72, 108));
+    const baseSpeed = rand(150, 235);
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + rand(-0.11, 0.11);
+      const speed = baseSpeed * (Math.random() < 0.35 ? rand(0.35, 0.65) : rand(0.7, 1.15));
+      const life = rand(0.95, 1.95);
+      sparks.push({
+        x, y, px: x, py: y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        color: Math.random() < 0.16 ? white : pick(colors),
+        life, maxLife: life,
+        size: rand(1.2, 2.6),
+        gravity: rand(30, 62),
+        drag: rand(1.25, 1.9),
+        flicker: Math.random() < 0.35
+      });
+    }
+    const inner = Math.round(count * 0.22);
+    for (let i = 0; i < inner; i++) {
+      const angle = rand(0, Math.PI * 2);
+      const speed = rand(35, 105);
+      const life = rand(0.5, 0.95);
+      sparks.push({
+        x, y, px: x, py: y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        color: white,
+        life, maxLife: life,
+        size: rand(1, 1.8),
+        gravity: 18,
+        drag: 2.2,
+        flicker: false
+      });
+    }
+    if (sparks.length > 1900) sparks.splice(0, sparks.length - 1900);
+  }
+
+  function launchRocket(tx, ty, palette) {
+    if (rockets.length > 20) return;
+    const startX = clamp(tx + rand(-130, 130), W * 0.06, W * 0.94);
+    rockets.push({
+      sx: startX,
+      sy: H + 12,
+      x: startX,
+      y: H + 12,
+      tx: clamp(tx, W * 0.08, W * 0.92),
+      ty: clamp(ty, H * 0.08, H * 0.6),
+      t: 0,
+      dur: rand(0.72, 1.02),
+      palette: palette || pick(palettes)
+    });
+  }
+
+  function launchVolley(n = 5, delayBetween = 230) {
+    const total = n || 5;
+    for (let i = 0; i < total; i++) {
+      setTimeout(() => {
+        launchRocket(rand(W * 0.12, W * 0.88), rand(H * 0.1, H * 0.44));
+      }, i * delayBetween + rand(0, 110));
+    }
+  }
+
+  function updateFireworks(dt) {
+    if (!rockets.length && !sparks.length) {
+      if (fwDirty) {
+        fctx.clearRect(0, 0, W, H);
+        fwDirty = false;
+      }
+      return;
+    }
+    fwDirty = true;
+
+    // мягкий след от предыдущих кадров
+    fctx.save();
+    fctx.globalCompositeOperation = 'destination-out';
+    fctx.fillStyle = 'rgba(0,0,0,' + Math.min(0.5, 0.16 * dt * 60).toFixed(3) + ')';
+    fctx.fillRect(0, 0, W, H);
+    fctx.restore();
+
+    fctx.save();
+    fctx.globalCompositeOperation = 'lighter';
+    fctx.lineCap = 'round';
+
+    // ракеты
+    for (let i = rockets.length - 1; i >= 0; i--) {
+      const r = rockets[i];
+      const prevX = r.x;
+      const prevY = r.y;
+      r.t += dt / r.dur;
+      const p = Math.min(1, r.t);
+      const e = 1 - Math.pow(1 - p, 2.4);
+      r.x = r.sx + (r.tx - r.sx) * e;
+      r.y = r.sy + (r.ty - r.sy) * e;
+
+      fctx.globalAlpha = 0.85;
+      fctx.strokeStyle = 'rgb(255,236,190)';
+      fctx.lineWidth = 2.2;
+      fctx.beginPath();
+      fctx.moveTo(prevX, prevY);
+      fctx.lineTo(r.x, r.y);
+      fctx.stroke();
+
+      fctx.globalAlpha = 0.28;
+      fctx.lineWidth = 6;
+      fctx.beginPath();
+      fctx.moveTo(prevX, prevY);
+      fctx.lineTo(r.x, r.y);
+      fctx.stroke();
+
+      if (sparks.length < 420 && Math.random() < 0.65) {
+        sparks.push({
+          x: r.x + rand(-2, 2), y: r.y + rand(0, 5), px: r.x, py: r.y,
+          vx: rand(-18, 18), vy: rand(8, 46),
+          color: '#ffd9a0', life: 0.45, maxLife: 0.45,
+          size: 1.3, gravity: 30, drag: 1, flicker: false
+        });
+      }
+
+      if (p >= 1) {
+        explode(r.tx, r.ty, r.palette);
+        rockets.splice(i, 1);
+      }
+    }
+
+    // искры
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const s = sparks[i];
+      s.px = s.x;
+      s.py = s.y;
+      const drag = Math.exp(-s.drag * dt);
+      s.vx *= drag;
+      s.vy = s.vy * drag + s.gravity * dt;
+      s.x += s.vx * dt;
+      s.y += s.vy * dt;
+      s.life -= dt;
+      if (s.life <= 0 || s.x < -80 || s.x > W + 80 || s.y > H + 120) {
+        sparks.splice(i, 1);
+        continue;
+      }
+      const k = s.life / s.maxLife;
+      let a = Math.pow(k, 0.75);
+      if (s.flicker) a *= 0.55 + Math.random() * 0.45;
+      fctx.globalAlpha = a;
+      fctx.strokeStyle = s.color;
+      fctx.lineWidth = s.size * (0.35 + 0.65 * k);
+      fctx.beginPath();
+      fctx.moveTo(s.px, s.py);
+      fctx.lineTo(s.x, s.y);
+      fctx.stroke();
+    }
+
+    fctx.restore();
+  }
+
+  // Клик по странице — цветной залп прямо в точке клика
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    if (t && t.closest && t.closest('button, a, input, textarea, select, label, dialog')) return;
+    explode(e.clientX, e.clientY);
+  });
+
+  $('saluteBtn').addEventListener('click', () => launchVolley(4));
+
+  /* ============ Окно желания ============ */
+  const wishDialog = $('wishDialog');
+  const wishForm = $('wishForm');
+  const wishInput = $('wishInput');
+  const wishFormView = $('wishFormView');
+  const wishDoneView = $('wishDoneView');
+  const wishEcho = $('wishEcho');
+  const wishDoneClose = $('wishDoneClose');
+  const wishBtn = $('wishBtn');
+  let celebrateOnClose = false;
+
+  function openWish() {
+    wishFormView.hidden = false;
+    wishDoneView.hidden = true;
+    wishEcho.textContent = '';
+    wishDialog.setAttribute('aria-label', 'Загадайте желание');
+    celebrateOnClose = false;
+    try {
+      const saved = localStorage.getItem('newyear-wish-' + targetYear);
+      if (saved && !wishInput.value) wishInput.value = saved;
+    } catch (err) { /* хранилище недоступно — просто пропускаем */ }
+    if (typeof wishDialog.showModal === 'function') {
+      if (!wishDialog.open) wishDialog.showModal();
+    } else {
+      wishDialog.setAttribute('open', '');
+    }
+    setTimeout(() => { try { wishInput.focus(); } catch (err) {} }, 60);
+  }
+
+  function closeWish() {
+    if (typeof wishDialog.close === 'function') wishDialog.close();
+    else wishDialog.removeAttribute('open');
+  }
+
+  wishBtn.addEventListener('click', openWish);
+  $('wishClose').addEventListener('click', closeWish);
+  wishDoneClose.addEventListener('click', closeWish);
+
+  wishDialog.addEventListener('click', (e) => {
+    if (e.target !== wishDialog) return;
+    const r = wishDialog.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeWish();
+  });
+
+  wishForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const text = wishInput.value.trim();
+    if (!text) return;
+    try { localStorage.setItem('newyear-wish-' + targetYear, text); } catch (err) {}
+    wishEcho.textContent = '«' + text + '»';
+    wishFormView.hidden = true;
+    wishDoneView.hidden = false;
+    wishDialog.setAttribute('aria-label', 'Желание отправлено');
+    celebrateOnClose = true;
+    try { wishDoneClose.focus(); } catch (err) {}
+    launchVolley(4);
+  });
+
+  wishDialog.addEventListener('close', () => {
+    if (celebrateOnClose) {
+      celebrateOnClose = false;
+      setTimeout(() => launchVolley(5), 180);
+    }
+  });
+
+  /* ============ Запуск ============ */
+  let lastTime = 0;
+  let elapsed = 0;
+  let autoClock = 0;
+  let autoNext = 1.2;
+
+  function frame(now) {
+    if (!lastTime) lastTime = now;
+    let dt = (now - lastTime) / 1000;
+    lastTime = now;
+    if (!(dt > 0)) dt = 0.016;
+    dt = Math.min(dt, 0.05);
+    elapsed += dt;
+
+    drawSnow(dt, elapsed);
+    updateFireworks(dt);
+
+    if (!reduceMotion) {
+      autoClock += dt;
+      if (autoClock >= autoNext) {
+        autoClock = 0;
+        autoNext = rand(5.5, 9.5);
+        if (!document.hidden && !wishDialog.open && rockets.length < 5 && sparks.length < 200 && W > 0) {
+          launchRocket(rand(W * 0.12, W * 0.88), rand(H * 0.1, H * 0.44));
+          if (Math.random() < 0.28) {
+            setTimeout(() => launchRocket(rand(W * 0.15, W * 0.85), rand(H * 0.12, H * 0.42)), 300);
+          }
+        }
+      }
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  let resizeTimer = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resize, 120);
+  });
+
+  resize();
+  updateCountdown();
+  setInterval(updateCountdown, 250);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
